@@ -4,9 +4,11 @@ tagline: "Plan deeply, execute in parallel."
 description: "An experiment in agentic development: a CLI that deep-plans a GitHub/GitLab ticket or a markdown brief, executes it as parallel agents in isolated git worktrees, and refuses to ship anything until a human types the code. Tightly coupled to my herdr terminal setup."
 status: "active"
 started: 2026-08-05
-amended: 2026-08-28
+amended: 2026-09-27
 repo: "https://github.com/swmcc/agentic-development/tree/main/thrawn"
 links:
+  - label: "Essay: The Platform Ate My Roadmap"
+    url: "https://swm.cc/writing/the-platform-ate-my-roadmap/"
   - label: "Essay: Execution Stopped Being the Bottleneck"
     url: "https://swm.cc/writing/execution-stopped-being-the-bottleneck/"
   - label: "Essay: Your Architecture Is the Bottleneck, Not the Model"
@@ -48,8 +50,9 @@ GitHub or GitLab tickets, or just a markdown brief, and it:
 
 1. **Deep-thinks** a plan with a strong model that explores the repo read-only
 2. **Splits** the work into parallel tasks, each routed to the right
-   model for its complexity (opus for design work, haiku for mechanical edits,
-   codex, pi or a local model where they fit)
+   model for its complexity (opus for design work, sonnet for ordinary
+   implementation, haiku for mechanical edits, codex, pi or a local model
+   where they fit)
 3. **Spawns** one agent per task, each in an isolated git worktree
 4. **Merges** the task branches, hands conflicts to an integrator agent, and
    runs the repo's real checks
@@ -123,6 +126,26 @@ original warning dissolving on contact. Four codex arms and one pi arm
 were merged, all five issues closed, and the project's entire game engine
 followed through the same machinery the next morning.
 
+## And then the platform ate the roadmap
+
+In late September I audited the whole setup against what Claude Code now
+ships natively, and closed half of thrawn's open issues in a day.
+Event-driven dispatch turned out to be scheduled routines with GitHub
+triggers. Intake grooming is a `@claude` mention in an Action. The pre-ship
+review stage is `/code-review` plus a persona file. Twelve open issues
+became two, and the full reckoning is
+[The Platform Ate My Roadmap](https://swm.cc/writing/the-platform-ate-my-roadmap/).
+What survived is the moat: routing across subscription pools (which API
+proxies structurally cannot do, because OAuth quota never touches a proxy),
+the ship gate and the panes.
+
+The same pass re-tiered the models. Planning dropped from the top-tier
+model to opus, with the big brain one line of per-repo config away for
+tickets that earn it. Recon surveys went to haiku. A sonnet runner landed
+as the default mid-tier so opus only sees work that needs judgement. And
+the persona system that shipped inert in August got its first character:
+the skeptic, whose entire personality is refusing to believe a green board.
+
 ## Done
 
 - Runner trial phase 1, scored and merged
@@ -141,25 +164,31 @@ followed through the same machinery the next morning.
   ([#15](https://github.com/swmcc/agentic-development/issues/15))
 - Integration liveness on the board, so a healthy run and a hung one look
   different ([#2](https://github.com/swmcc/agentic-development/issues/2))
+- Executor and swarm prompts run the repo's checks before committing, so
+  pi's lint discipline from phase 1 is fixed structurally
+- Swarm workspace detection from outside a herdr pane, by matching the
+  repo path against pane working directories
+  ([#5](https://github.com/swmcc/agentic-development/issues/5))
 
 ## Doing
 
-- **Phase 2 of the runner trial**: pi and codex both sit in the planner's
-  rotation for a fortnight of ordinary ungroomed work, the usage ledger
-  records every task, and the final routing verdict gets written from
-  those numbers ([#14](https://github.com/swmcc/agentic-development/issues/14),
-  decision record in [#8](https://github.com/swmcc/agentic-development/issues/8))
-- An explicit run-the-checks-before-committing step in the executor
-  prompt, so pi's lint discipline is fixed going into phase 2
-- Still open and honest about it: swarm tab detection outside a herdr pane
-  ([#5](https://github.com/swmcc/agentic-development/issues/5)) and
-  interactive agent sessions
-  ([#7](https://github.com/swmcc/agentic-development/issues/7))
+- **Phase 2 of the runner trial**, live since 27 September: pi and codex
+  sit in the planner's rotation for a fortnight of ordinary ungroomed
+  work, the usage ledger records every task, and the routing verdict gets
+  written from those numbers around 11 October
+  ([#14](https://github.com/swmcc/agentic-development/issues/14))
+- Interactive agent sessions
+  ([#7](https://github.com/swmcc/agentic-development/issues/7)), the one
+  feature idea left standing after the audit, deliberately: it leans into
+  the panes instead of competing with native orchestration
 
 ## Status
 
-Active. The 30-day ledger trial continues, now with per-task token and
-cost data feeding it. The thesis has sharpened twice: first from "which
-model" to "which architecture", and now from "what does it cost" to
-"who grooms the tickets and who reviews the branches". Execution stopped
-being the bottleneck; the next post will be about what replaced it.
+Active, and deliberately smaller than it was in August. The ledger trial
+continues with per-task token and cost data feeding it, and phase 2's
+verdict lands around 11 October, whichever way it goes. The thesis has
+sharpened three times now: from "which model" to "which architecture" to
+"who grooms the tickets and who reviews the branches", and September added
+the sharpest version: which parts of this tool can the platform never
+eat. The answer so far is other people's quota, my own paranoia and my
+own screen.
