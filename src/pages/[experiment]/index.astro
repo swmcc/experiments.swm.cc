@@ -38,6 +38,7 @@ const statusLabels = {
   paused: 'Paused',
   completed: 'Completed',
   archived: 'Archived',
+  retired: 'Retired',
 };
 
 const formatDate = (date: Date) => {
@@ -110,6 +111,12 @@ const formatTimelineDate = (date: Date) => {
             )}
           </div>
 
+          {experiment.data.retired && (
+            <div class="mt-1 text-sm text-[--color-status-retired]">
+              <span class="font-mono">Retired {formatDate(experiment.data.retired)}</span>
+            </div>
+          )}
+
           {experiment.data.amended && (
             <div class="mt-1 text-sm text-[--color-text-muted]">
               <span class="font-mono">Amended {formatDate(experiment.data.amended)}</span>
@@ -124,6 +131,12 @@ const formatTimelineDate = (date: Date) => {
             </div>
           )}
         </header>
+
+        {experiment.data.status === 'retired' && (
+          <div class="retired-banner">
+            <span class="retired-stamp">Retired</span>
+          </div>
+        )}
 
         <section>
           <div class="prose">
@@ -272,6 +285,31 @@ const formatTimelineDate = (date: Date) => {
 </BaseLayout>
 
 <style>
+  .retired-banner {
+    position: relative;
+    height: 140px;
+    margin-bottom: 2rem;
+    border: 1px dashed var(--color-status-retired);
+    border-radius: 12px;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 12px,
+      rgba(239, 68, 68, 0.06) 12px,
+      rgba(239, 68, 68, 0.06) 24px
+    );
+  }
+
+  .retired-banner .retired-stamp {
+    font-size: 3rem;
+  }
+
+  @media (max-width: 640px) {
+    .retired-banner .retired-stamp {
+      font-size: 2rem;
+    }
+  }
+
   .timeline-card {
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);

@@ -1,27 +1,80 @@
 ---
 title: "Thrawn"
 tagline: "Plan deeply, execute in parallel."
-description: "An experiment in agentic development: a CLI that deep-plans a GitHub/GitLab ticket or a markdown brief, executes it as parallel agents in isolated git worktrees, and refuses to ship anything until a human types the code. Tightly coupled to my herdr terminal setup."
-status: "active"
+description: "A retired experiment in agentic development: a CLI that deep-planned a GitHub/GitLab ticket or a markdown brief, executed it as parallel agents in isolated git worktrees, and refused to ship anything until a human typed the code. Retired in November 2026: too slow and too heavy on usage for real work, and the platform shipped most of what it did."
+status: "retired"
 started: 2026-08-05
-amended: 2026-09-27
-repo: "https://github.com/swmcc/agentic-development/tree/main/thrawn"
+amended: 2026-11-22
+retired: 2026-11-22
+repo: "https://github.com/swmcc/agentic-development/tree/thrawn-archive/thrawn"
 links:
+  - label: "Essay: Retiring Thrawn"
+    url: "https://swm.cc/writing/retiring-thrawn/"
+  - label: "Talk: Getting Shit Done in Two Worlds (NIDC 2026)"
+    url: "https://swm.cc/notes/nidc-2026-getting-shit-done-in-two-worlds/"
   - label: "Essay: The Platform Ate My Roadmap"
     url: "https://swm.cc/writing/the-platform-ate-my-roadmap/"
   - label: "Essay: Execution Stopped Being the Bottleneck"
     url: "https://swm.cc/writing/execution-stopped-being-the-bottleneck/"
   - label: "Essay: Your Architecture Is the Bottleneck, Not the Model"
     url: "https://swm.cc/writing/your-architecture-is-the-bottleneck/"
-  - label: "How it's built: one Python file, no dependencies"
+  - label: "How it was built: one Python file, no dependencies"
     url: "https://swm.cc/notes/building-thrawn-one-python-file/"
+  - label: "Project page on swm.cc"
+    url: "https://swm.cc/projects/building-thrawn/"
   - label: "Runner trial: method, scores and raw data"
-    url: "https://github.com/swmcc/agentic-development/blob/main/thrawn/docs/runner-trial-14.md"
+    url: "https://github.com/swmcc/agentic-development/blob/thrawn-archive/thrawn/docs/runner-trial-14.md"
   - label: "The economics thread (issue #8)"
     url: "https://github.com/swmcc/agentic-development/issues/8"
 tags: ["agents", "claude-code", "orchestration", "python", "herdr"]
 cover: "/thrawn.jpg"
 ---
+
+## Retired
+
+Thrawn was retired on 22 November 2026, the day after I told a room at
+[NIDC](https://nidevconf.com/) that my software factory had lost to a
+markdown file. The code is deleted from main and frozen on the
+[`thrawn-archive`](https://github.com/swmcc/agentic-development/tree/thrawn-archive/thrawn)
+branch. The full story is
+[Retiring Thrawn](https://swm.cc/writing/retiring-thrawn/); the short
+version is below, and the rest of this page is the experiment as it
+stood, kept on the record.
+
+- **It was slow.** On curated tickets in August, five parallel agents
+  finished in a couple of minutes. On real, ungroomed work the bits either
+  side of execution dominated: recon, deep planning, the split, the
+  integrator, the checks and the merge added up to the best part of an
+  hour from ticket to green board. The same ticket done with a plain plan
+  file and a coding agent fanning out its own subagents was usually merged
+  in fifteen or twenty minutes.
+- **It was heavy on usage.** The planning and integration passes alone ate
+  a noticeable chunk of a five-hour window before a line of the actual
+  work was written. The cheap-pool saving was real, but it was a saving on
+  the cheapest part of the job.
+- **The platform kept shipping.** Subagents with model overrides,
+  per-agent worktrees, resumable workflows and review on demand. By the
+  end of October the native tools covered nearly everything Thrawn did,
+  and covered it faster.
+- **The trial outlived the tool.** Phase 2 never reached its decision date
+  with enough data to decide anything, because by then there was nothing
+  left for it to decide. That's the honest result, and it's the one I
+  promised I'd publish whichever way it went.
+
+What replaced it is embarrassingly plain: **the plan** (one markdown file,
+reviewed before anything runs), **the crew** (the coding agent fans the
+plan out to subagents, one agent per worktree) and **the control room**
+([Herdr](https://herdr.dev/), which was doing the panes job all along).
+
+The one piece I kept is the **code gate**: nothing ships from my own work
+until I've seen the green board and typed a one-time code. At work it
+wasn't needed, because QA, design QA and product sign-off already do that
+job. The gate moved to wherever accountability already sat.
+
+The questions it was built to ask have been answered: one engineer can run
+the work of a team, mostly, and the bottleneck moves to planning and
+judging the output as soon as you do. I learned what I built it to learn,
+and I'd build it again. I just wouldn't keep running it.
 
 ![The Thrawn agentic development workflow: intake, plan, execute in parallel, integrate, verify, ship](/thrawn.jpg)
 
@@ -96,7 +149,7 @@ an analysis with an experiment attached, which was then ticketed out
 properly and run on 28 August. The write-up is
 [Execution Stopped Being the Bottleneck](https://swm.cc/writing/execution-stopped-being-the-bottleneck/);
 the numbers live in the
-[trial document](https://github.com/swmcc/agentic-development/blob/main/thrawn/docs/runner-trial-14.md).
+[trial document](https://github.com/swmcc/agentic-development/blob/thrawn-archive/thrawn/docs/runner-trial-14.md).
 
 The short version. Before the trial could run, the machinery it needed was
 built as its own tickets: a real pi runner
@@ -170,25 +223,32 @@ the skeptic, whose entire personality is refusing to believe a green board.
   repo path against pane working directories
   ([#5](https://github.com/swmcc/agentic-development/issues/5))
 
-## Doing
+## Doing, as it stood
 
-- **Phase 2 of the runner trial**, live since 27 September: pi and codex
-  sit in the planner's rotation for a fortnight of ordinary ungroomed
-  work, the usage ledger records every task, and the routing verdict gets
-  written from those numbers around 11 October
-  ([#14](https://github.com/swmcc/agentic-development/issues/14))
+Nothing. This is what was in flight when Thrawn was retired, and how it
+ended.
+
+- **Phase 2 of the runner trial**, live from 27 September: pi and codex
+  sat in the planner's rotation for a fortnight of ordinary ungroomed
+  work, with the routing verdict due around 11 October
+  ([#14](https://github.com/swmcc/agentic-development/issues/14)). It
+  managed a handful of proper runs, nowhere near enough for a verdict, and
+  measuring stopped in November. The trial outlived the tool.
 - Interactive agent sessions
   ([#7](https://github.com/swmcc/agentic-development/issues/7)), the one
-  feature idea left standing after the audit, deliberately: it leans into
-  the panes instead of competing with native orchestration
+  feature idea left standing after the audit. It leaned into the panes,
+  and the panes turned out not to need Thrawn at all: Herdr does that job
+  just as well for a plain coding agent.
 
 ## Status
 
-Active, and deliberately smaller than it was in August. The ledger trial
-continues with per-task token and cost data feeding it, and phase 2's
-verdict lands around 11 October, whichever way it goes. The thesis has
-sharpened three times now: from "which model" to "which architecture" to
-"who grooms the tickets and who reviews the branches", and September added
-the sharpest version: which parts of this tool can the platform never
-eat. The answer so far is other people's quota, my own paranoia and my
-own screen.
+Retired, 22 November 2026. The thesis sharpened three times while it ran:
+from "which model" to "which architecture" to "who grooms the tickets and
+who reviews the branches", and September added "which parts of this tool
+can the platform never eat". November answered that last one. The panes
+were already Herdr's, the routing needed a plan file far more than it
+needed a router, and the gate was small enough to live on its own. A tool
+shrunk down to its moat still has to justify itself against the plain
+alternative every single day, and Thrawn couldn't.
+
+It's in the drawer next to the web server that was worse than Apache.
