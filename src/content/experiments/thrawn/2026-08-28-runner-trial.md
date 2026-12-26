@@ -22,4 +22,4 @@ warning dissolving on contact. Four codex arms and one pi arm merged.
 The write-up is
 [Execution Stopped Being the Bottleneck](https://swm.cc/writing/execution-stopped-being-the-bottleneck/);
 the raw scores live in the
-[trial document](https://github.com/swmcc/agentic-development/blob/main/thrawn/docs/runner-trial-14.md).
+[trial document](https://github.com/swmcc/agentic-development/blob/thrawn-archive/thrawn/docs/runner-trial-14.md).

@@ -4,7 +4,7 @@ interface Props {
   title: string;
   tagline?: string;
   description: string;
-  status: 'active' | 'paused' | 'completed' | 'archived';
+  status: 'active' | 'paused' | 'completed' | 'archived' | 'retired';
   started: Date;
   tags?: string[];
   postCount: number;
@@ -17,6 +17,7 @@ const statusLabels = {
   paused: 'Paused',
   completed: 'Completed',
   archived: 'Archived',
+  retired: 'Retired',
 };
 ---
 

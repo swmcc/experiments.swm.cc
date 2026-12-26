@@ -10,7 +10,7 @@ const getPostCount = (experimentSlug: string) => {
 };
 
 const sortedExperiments = experiments.sort((a, b) => {
-  const statusOrder = { active: 0, stalled: 1, paused: 2, completed: 3, archived: 4 };
+  const statusOrder = { active: 0, stalled: 1, paused: 2, completed: 3, archived: 4, retired: 5 };
   const statusDiff = statusOrder[a.data.status] - statusOrder[b.data.status];
   if (statusDiff !== 0) return statusDiff;
   return b.data.started.getTime() - a.data.started.getTime();
@@ -22,6 +22,7 @@ const statusLabels = {
   paused: 'PAUSED',
   completed: 'COMPLETED',
   archived: 'ARCHIVED',
+  retired: 'RETIRED',
 };
 
 const experimentImages: Record<string, string> = {
@@ -63,7 +64,7 @@ const experimentImages: Record<string, string> = {
               </div>
               <div class="line mt-4"><span class="prompt">$</span> cat /proc/experiments</div>
               <div class="output mt-2">
-                {sortedExperiments.map((exp) => {
+                {sortedExperiments.filter((exp) => exp.data.status !== 'retired').map((exp) => {
                   const slug = exp.id.replace('/index', '');
                   return <p class="text-[--color-accent]">[RUNNING] {slug} <span class="text-[--color-text-dim]">pid:{Math.floor(Math.random() * 9000) + 1000}</span></p>;
                 })}
@@ -100,11 +101,14 @@ const experimentImages: Record<string, string> = {
           const image = experimentImages[slug] || experiment.data.cover;
 
           return (
-            <a href={`/${slug}/`} class="experiment-card group">
+            <a href={`/${slug}/`} class={`experiment-card group ${experiment.data.status}`}>
               {image && (
                 <div class="card-image">
                   <img src={image} alt={experiment.data.title} />
                   <div class="image-overlay"></div>
+                  {experiment.data.status === 'retired' && (
+                    <span class="retired-stamp">Retired</span>
+                  )}
                 </div>
               )}
               <div class="card-content">
@@ -297,6 +301,10 @@ const experimentImages: Record<string, string> = {
 
   .experiment-card:hover .card-image img {
     transform: scale(1.05);
+  }
+
+  .experiment-card.retired .card-image img {
+    filter: grayscale(1) brightness(0.6);
   }
 
   .image-overlay {
